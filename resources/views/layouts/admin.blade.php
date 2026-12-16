@@ -31,9 +31,10 @@
    class="block px-4 py-2.5 rounded-lg {{ request()->routeIs('admin.pembayaran.*') ? 'bg-amber-500 text-slate-900 font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
     Verifikasi Pembayaran
 </a>
-                <a href="#" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">
-                    Laporan Keuangan
-                </a>
+                <a href="{{ route('admin.laporan.index') }}"
+   class="block px-4 py-2.5 rounded-lg {{ request()->routeIs('admin.laporan.*') ? 'bg-amber-500 text-slate-900 font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+    Laporan Keuangan
+</a>
             </nav>
         </div>
 

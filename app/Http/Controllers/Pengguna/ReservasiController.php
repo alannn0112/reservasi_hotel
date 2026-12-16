@@ -95,4 +95,20 @@ class ReservasiController extends Controller
 
         return back()->with('success', 'Reservasi berhasil dibatalkan.');
     }
+
+    public function cetak(Reservasi $reservasi)
+    {
+        if ($reservasi->id_user !== Auth::id()) {
+            abort(403);
+        }
+
+        if (!in_array($reservasi->status, ['dikonfirmasi', 'selesai'])) {
+            return redirect()->route('pengguna.riwayat.index')
+                ->withErrors(['status' => 'Struk hanya dapat dicetak untuk reservasi yang sudah dikonfirmasi.']);
+        }
+
+        $reservasi->load(['user', 'kamar', 'pembayaran']);
+
+        return view('pengguna.riwayat.cetak', compact('reservasi'));
+    }
 }

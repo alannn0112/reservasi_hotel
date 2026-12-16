@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\Admin\ReservasiController as AdminReservasiController;
 use App\Http\Controllers\Admin\PembayaranController as AdminPembayaranController;
+use App\Http\Controllers\Admin\LaporanController as AdminLaporanController;
 use App\Http\Controllers\Pengguna\ReservasiController as PenggunaReservasiController;
 use App\Http\Controllers\Pengguna\PembayaranController as PenggunaPembayaranController;
 use App\Models\Kamar;
@@ -43,6 +44,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/pembayaran', [AdminPembayaranController::class, 'index'])->name('pembayaran.index');
     Route::patch('/pembayaran/{pembayaran}/verifikasi', [AdminPembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
+
+    Route::get('/laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/cetak', [AdminLaporanController::class, 'cetak'])->name('laporan.cetak');
 });
 
 // Group Pengguna
@@ -58,6 +62,7 @@ Route::middleware(['auth', 'role:pengguna'])->prefix('pengguna')->name('pengguna
 
     Route::get('/riwayat', [PenggunaReservasiController::class, 'riwayat'])->name('riwayat.index');
     Route::patch('/reservasi/{reservasi}/batal', [PenggunaReservasiController::class, 'batal'])->name('reservasi.batal');
+    Route::get('/reservasi/{reservasi}/cetak', [PenggunaReservasiController::class, 'cetak'])->name('reservasi.cetak');
 
     Route::get('/pembayaran/{reservasi}', [PenggunaPembayaranController::class, 'create'])->name('pembayaran.create');
     Route::post('/pembayaran/{reservasi}', [PenggunaPembayaranController::class, 'store'])->name('pembayaran.store');

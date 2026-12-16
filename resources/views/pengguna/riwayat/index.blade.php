@@ -71,9 +71,10 @@
                                 </button>
                             </form>
                         @elseif ($res->status === 'dikonfirmasi' || $res->status === 'selesai')
-                            <a href="#" class="inline-block bg-sky-500/10 text-sky-400 hover:bg-sky-500/20 px-3 py-1.5 rounded-lg text-xs">
-                                Cetak Struk
-                            </a>
+                            <a href="{{ route('pengguna.reservasi.cetak', $res->id_reservasi) }}" target="_blank"
+   class="inline-block bg-sky-500/10 text-sky-400 hover:bg-sky-500/20 px-3 py-1.5 rounded-lg text-xs">
+    Cetak Struk
+</a>
                         @else
                             <span class="text-xs text-slate-500">-</span>
                         @endif
