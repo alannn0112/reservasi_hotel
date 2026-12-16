@@ -19,7 +19,8 @@
                    class="block px-4 py-2.5 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-amber-500 text-slate-900 font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
                     Dashboard
                 </a>
-                <a href="#" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">
+                <a href="{{ route('admin.kamar.index') }}"
+                   class="block px-4 py-2.5 rounded-lg {{ request()->routeIs('admin.kamar.*') ? 'bg-amber-500 text-slate-900 font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
                     Kelola Kamar
                 </a>
                 <a href="#" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">

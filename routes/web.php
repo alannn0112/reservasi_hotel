@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\AuthController;
 use App\Models\Kamar;
 use App\Models\Reservasi;
@@ -30,6 +31,19 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
         return view('admin.dashboard', compact('totalKamar', 'kamarTersedia', 'totalReservasi', 'totalPendapatan'));
     })->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        $totalKamar = Kamar::count();
+        $kamarTersedia = Kamar::where('status', 'tersedia')->count();
+        $totalReservasi = Reservasi::count();
+        $totalPendapatan = Reservasi::whereIn('status', ['dikonfirmasi', 'selesai'])->sum('total_harga');
+
+        return view('admin.dashboard', compact('totalKamar', 'kamarTersedia', 'totalReservasi', 'totalPendapatan'));
+    })->name('dashboard');
+
+    Route::resource('kamar', KamarController::class)->except(['show']);
 });
 
 // Group Pengguna
