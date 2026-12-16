@@ -3,7 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\KamarController;
+use App\Http\Controllers\Admin\ReservasiController as AdminReservasiController;
+use App\Http\Controllers\Admin\PembayaranController as AdminPembayaranController;
 use App\Http\Controllers\Pengguna\ReservasiController as PenggunaReservasiController;
+use App\Http\Controllers\Pengguna\PembayaranController as PenggunaPembayaranController;
 use App\Models\Kamar;
 use App\Models\Reservasi;
 
@@ -34,6 +37,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     })->name('dashboard');
 
     Route::resource('kamar', KamarController::class)->except(['show']);
+
+    Route::get('/reservasi', [AdminReservasiController::class, 'index'])->name('reservasi.index');
+    Route::patch('/reservasi/{reservasi}/status', [AdminReservasiController::class, 'updateStatus'])->name('reservasi.status');
+
+    Route::get('/pembayaran', [AdminPembayaranController::class, 'index'])->name('pembayaran.index');
+    Route::patch('/pembayaran/{pembayaran}/verifikasi', [AdminPembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
 });
 
 // Group Pengguna
@@ -46,4 +55,10 @@ Route::middleware(['auth', 'role:pengguna'])->prefix('pengguna')->name('pengguna
     Route::get('/kamar', [PenggunaReservasiController::class, 'daftarKamar'])->name('kamar.index');
     Route::get('/reservasi/{kamar}', [PenggunaReservasiController::class, 'create'])->name('reservasi.create');
     Route::post('/reservasi', [PenggunaReservasiController::class, 'store'])->name('reservasi.store');
+
+    Route::get('/riwayat', [PenggunaReservasiController::class, 'riwayat'])->name('riwayat.index');
+    Route::patch('/reservasi/{reservasi}/batal', [PenggunaReservasiController::class, 'batal'])->name('reservasi.batal');
+
+    Route::get('/pembayaran/{reservasi}', [PenggunaPembayaranController::class, 'create'])->name('pembayaran.create');
+    Route::post('/pembayaran/{reservasi}', [PenggunaPembayaranController::class, 'store'])->name('pembayaran.store');
 });

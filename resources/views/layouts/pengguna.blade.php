@@ -20,7 +20,10 @@
    class="{{ request()->routeIs('pengguna.kamar.*') || request()->routeIs('pengguna.reservasi.*') ? 'text-amber-400 font-semibold' : 'text-slate-300 hover:text-amber-400' }}">
     Daftar Kamar
 </a>
-                <a href="#" class="text-slate-300 hover:text-amber-400">Riwayat Reservasi</a>
+                <a href="{{ route('pengguna.riwayat.index') }}"
+   class="{{ request()->routeIs('pengguna.riwayat.*') || request()->routeIs('pengguna.pembayaran.*') ? 'text-amber-400 font-semibold' : 'text-slate-300 hover:text-amber-400' }}">
+    Riwayat Reservasi
+</a>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf
                     <button type="submit" class="bg-red-500/10 text-red-400 hover:bg-red-500/20 px-3 py-1.5 rounded-lg transition">

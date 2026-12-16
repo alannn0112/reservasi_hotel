@@ -43,7 +43,6 @@ class ReservasiController extends Controller
 
         $kamar = Kamar::findOrFail($validated['id_kamar']);
 
-        // Cek apakah kamar sudah dibooking pada rentang tanggal tersebut (Date Overlap Check)
         $bentrok = Reservasi::where('id_kamar', $kamar->id_kamar)
             ->whereIn('status', ['menunggu', 'dikonfirmasi'])
             ->where(function ($query) use ($validated) {
@@ -72,8 +71,28 @@ class ReservasiController extends Controller
             'status' => 'menunggu',
         ]);
 
-        // Sementara arahkan ke dashboard dengan pesan sukses (di Commit 6 akan diarahkan ke halaman upload pembayaran)
-        return redirect()->route('pengguna.dashboard')
-            ->with('success', "Reservasi kamar {$kamar->nomor_kamar} berhasil dibuat ({$jumlahMalam} malam). Total: Rp " . number_format($totalHarga, 0, ',', '.'));
+        return redirect()->route('pengguna.pembayaran.create', $reservasi->id_reservasi)
+            ->with('success', 'Reservasi berhasil dibuat! Silakan unggah bukti transfer untuk konfirmasi.');
+    }
+
+    public function riwayat()
+    {
+        $reservasis = Reservasi::with(['kamar', 'pembayaran'])
+            ->where('id_user', Auth::id())
+            ->orderByDesc('id_reservasi')
+            ->get();
+
+        return view('pengguna.riwayat.index', compact('reservasis'));
+    }
+
+    public function batal(Reservasi $reservasi)
+    {
+        if ($reservasi->id_user !== Auth::id() || $reservasi->status !== 'menunggu') {
+            abort(403);
+        }
+
+        $reservasi->update(['status' => 'dibatalkan']);
+
+        return back()->with('success', 'Reservasi berhasil dibatalkan.');
     }
 }
