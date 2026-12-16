@@ -16,7 +16,10 @@
                    class="{{ request()->routeIs('pengguna.dashboard') ? 'text-amber-400 font-semibold' : 'text-slate-300 hover:text-amber-400' }}">
                     Beranda
                 </a>
-                <a href="#" class="text-slate-300 hover:text-amber-400">Daftar Kamar</a>
+                <a href="{{ route('pengguna.kamar.index') }}"
+   class="{{ request()->routeIs('pengguna.kamar.*') || request()->routeIs('pengguna.reservasi.*') ? 'text-amber-400 font-semibold' : 'text-slate-300 hover:text-amber-400' }}">
+    Daftar Kamar
+</a>
                 <a href="#" class="text-slate-300 hover:text-amber-400">Riwayat Reservasi</a>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
                     @csrf

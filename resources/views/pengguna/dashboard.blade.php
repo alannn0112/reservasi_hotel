@@ -9,7 +9,7 @@
         <p class="text-slate-400 text-sm max-w-xl mb-6">
             Temukan kamar terbaik dengan fasilitas lengkap untuk kenyamanan istirahat dan perjalanan bisnis Anda.
         </p>
-        <a href="#" class="inline-block bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-6 py-3 rounded-lg transition">
+        <a href="{{ route('pengguna.kamar.index') }}" class="inline-block bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-6 py-3 rounded-lg transition">
             Pesan Kamar Sekarang
         </a>
     </div>
@@ -34,7 +34,7 @@
                 </div>
             </div>
             <div class="px-5 pb-5">
-                <a href="#" class="block text-center bg-slate-800 hover:bg-amber-500 hover:text-slate-900 text-slate-200 font-medium py-2 rounded-lg transition text-sm">
+                <a href="{{ route('pengguna.reservasi.create', $kamar->id_kamar) }}" class="block text-center bg-slate-800 hover:bg-amber-500 hover:text-slate-900 text-slate-200 font-medium py-2 rounded-lg transition text-sm">
                     Pilih Kamar
                 </a>
             </div>
