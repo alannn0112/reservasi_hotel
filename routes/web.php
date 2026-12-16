@@ -2,12 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Models\Kamar;
+use App\Models\Reservasi;
 
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// Guest Routes (Belum Login)
+// Guest Routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
@@ -21,13 +23,19 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 // Group Admin
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
-        return 'Dashboard Admin - Halo ' . auth()->user()->nama;
+        $totalKamar = Kamar::count();
+        $kamarTersedia = Kamar::where('status', 'tersedia')->count();
+        $totalReservasi = Reservasi::count();
+        $totalPendapatan = Reservasi::whereIn('status', ['dikonfirmasi', 'selesai'])->sum('total_harga');
+
+        return view('admin.dashboard', compact('totalKamar', 'kamarTersedia', 'totalReservasi', 'totalPendapatan'));
     })->name('dashboard');
 });
 
 // Group Pengguna
 Route::middleware(['auth', 'role:pengguna'])->prefix('pengguna')->name('pengguna.')->group(function () {
     Route::get('/dashboard', function () {
-        return 'Dashboard Pengguna - Halo ' . auth()->user()->nama;
+        $kamarTerbaru = Kamar::where('status', 'tersedia')->take(3)->get();
+        return view('pengguna.dashboard', compact('kamarTerbaru'));
     })->name('dashboard');
 });
